@@ -21,24 +21,24 @@
 
 </div>
 
-A [Claude Code](https://claude.com/claude-code) skill that scaffolds a new project in whatever stack you're using. It doesn't guess — it asks what you're building, checks the current versions itself, then sets things up and makes sure they actually run.
+A [Claude Code](https://claude.com/claude-code) skill that scaffolds a new project in whatever stack you're using. It doesn't guess. It asks what you're building, checks the current versions itself, then sets things up and makes sure they actually run.
 
 ## Why I made it
 
-Most scaffolding leans on whatever the model happens to remember, and that memory is usually a major version or two out of date. So you ask for a Next.js app and get last year's conventions, an ESLint config that's already deprecated, and path aliases that type-check but break at runtime.
+Most scaffolding leans on whatever the model happens to remember, and that memory is usually a version or two out of date. You ask for a Next.js app and get last year's conventions, an ESLint config that's already deprecated, and path aliases that type-check fine but break the moment you run the thing.
 
-This skill works the other way around. Before it writes anything it interviews you about the project, looks up the actual latest versions, and prefers the framework's own generator (`create-next-app`, Spring Initializr, `rails new`, and so on) instead of hand-assembling files from memory. Then it wires in the boring-but-necessary tooling — formatter, linter, git hooks, a type-check task — and doesn't call the job done until install, lint, build, and boot have all passed.
+This skill works the other way around. Before it writes a single file it interviews you about the project, looks up the versions that are actually current, and reaches for the framework's own generator (`create-next-app`, Spring Initializr, `rails new`) instead of assembling files from memory. Then it wires in the unglamorous stuff that projects rot without: a formatter, a linter, git hooks, a type-check task. And it doesn't call the job done until install, lint, build, and boot have all passed on the machine.
 
-For fullstack projects it also settles the front/back contract first: a shared package of types or an OpenAPI spec that both sides import, so if one side drifts you get a compile error instead of a surprise in production.
+Fullstack projects get one more step. The front/back contract is settled first, as a shared package of types or an OpenAPI spec that both sides import. Change one side and the other stops compiling, which is exactly when you want to hear about it, not in production.
 
 ## What it covers
 
-- **JS/TS** — React, Next, Angular, Vue, Svelte, NestJS, Fastify, Hono
-- **Python** — FastAPI, Django, Flask, with `uv` and Ruff
-- **Java** — Spring Boot
-- **Also** — .NET, Go, Ruby on Rails, PHP/Laravel, and mobile (Expo, Flutter)
+- **JS/TS**: React, Next, Angular, Vue, Svelte, NestJS, Fastify, Hono
+- **Python**: FastAPI, Django, Flask, with `uv` and Ruff
+- **Java**: Spring Boot
+- **And**: .NET, Go, Ruby on Rails, PHP/Laravel, plus mobile (Expo, Flutter)
 
-It's one skill, not a per-framework template. It reads the section of its own reference notes that matches whatever you picked.
+One skill, not a pile of per-framework templates. It reads the slice of its own reference notes that matches whatever you picked, and ignores the rest.
 
 ## Installing
 
@@ -49,9 +49,9 @@ The easy way, from inside Claude Code:
 /plugin install web-project-scaffold
 ```
 
-Then run `/reload-plugins` or start a new session.
+Then run `/reload-plugins`, or just start a new session.
 
-If you'd rather not use the plugin system, just drop the skill folder into your personal skills directory:
+Prefer not to touch the plugin system? Drop the skill folder straight into your personal skills directory:
 
 ```bash
 git clone https://github.com/ErwanHeschung/web-project-skaffolder.git
@@ -61,29 +61,29 @@ cp -r web-project-skaffolder/plugins/web-project-scaffold/skills/web-project-sca
 
 ## Using it
 
-You don't invoke it directly. It picks up whenever you ask Claude to start something — "set up a Spring Boot API", "new FastAPI service", "crée-moi une app Next", "un backend Go". It also kicks in if you ask to add tooling to an existing project (ESLint, Prettier, Husky, Ruff, path aliases, commit hooks) or to define a front/back contract before building.
+You never call it by name. It wakes up whenever you ask Claude to start something: "set up a Spring Boot API", "new FastAPI service", "crée-moi une app Next", "un backend Go". It also triggers when you want tooling added to a project that already exists (ESLint, Prettier, Husky, Ruff, path aliases, commit hooks), or when you want the front/back contract pinned down before anyone writes code.
 
-Naming a framework is enough to trigger it, but it'll still ask a few questions first — a framework name isn't a spec.
+Naming a framework is enough to set it off. It'll still ask a couple of questions first, because a framework name tells you almost nothing about the project behind it.
 
 ## How it goes about it
 
-Roughly eight steps, in order:
+Eight steps, in order:
 
-1. **Interview** — type, scale, stack, package manager, styling, database, one repo or two, where it's deploying.
-2. **Check versions** — look up the current stable releases and the recommended setup path instead of guessing.
-3. **Propose a structure** — sized to the project. A weekend prototype doesn't get the same layout as something a team will grow.
-4. **Agree the contract** — fullstack only, and before either side is written.
-5. **Scaffold** — run the official generator, reshape to the agreed structure, wire the shared contract.
-6. **Add tooling** — formatter, linter, path aliases, git hooks, editorconfig, a type-check task.
-7. **Verify** — install, lint, type-check, build, and boot; confirm hooks fire and aliases resolve at runtime, not just in the types.
-8. **Suggest extras** — CI, tests, a Dockerfile, `.env.example`, and so on, picking what actually fits.
+1. **Interview.** Type, scale, stack, package manager, styling, database, one repo or two, where it's deploying.
+2. **Check versions.** Look up the current stable releases and the recommended setup path instead of guessing.
+3. **Propose a structure** sized to the project. A weekend prototype has no business carrying the same layout as something a team will live in for two years.
+4. **Agree the contract.** Fullstack only, and before either side exists.
+5. **Scaffold.** Run the official generator, reshape it to the structure you agreed, wire in the shared contract.
+6. **Add tooling.** Formatter, linter, path aliases, git hooks, editorconfig, a type-check task.
+7. **Verify.** Install, lint, type-check, build, boot. Confirm the hooks fire and the aliases resolve at runtime, not only in the type-checker.
+8. **Suggest extras.** CI, tests, a Dockerfile, `.env.example`, whatever actually fits this project rather than a checklist dump.
 
 ## What's in here
 
 ```
 .
 ├── .claude-plugin/
-│   └── marketplace.json              # so it's installable as a marketplace
+│   └── marketplace.json              # makes the repo installable as a marketplace
 ├── plugins/
 │   └── web-project-scaffold/
 │       ├── .claude-plugin/
@@ -100,8 +100,8 @@ Roughly eight steps, in order:
 └── LICENSE
 ```
 
-The version numbers scattered through `references/` are dated (July 2026) and will age. They're there as anchors — which major to reach for, which generator to use — not as values to trust blindly. The skill re-checks live every time.
+One thing to keep in mind: the version numbers scattered through `references/` are dated (July 2026) and will go stale. They're anchors, telling the skill which major to reach for and which generator to use, not numbers to trust on sight. It re-checks live every time it runs.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Fork it, change it, share it.
+MIT. See [LICENSE](LICENSE). Fork it, change it, ship it.

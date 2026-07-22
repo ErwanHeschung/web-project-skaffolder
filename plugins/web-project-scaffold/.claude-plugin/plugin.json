@@ -1,0 +1,8 @@
+{
+  "name": "web-project-scaffold",
+  "description": "Bootstrap a new web or app project professionally, in any stack, from empty folder to a running, lint-clean, well-structured codebase. Stack-agnostic (JS/TS, Python, Java, .NET, Go, Rails, PHP, mobile). Interviews first, verifies current versions before generating anything, wires code-quality tooling, and defines a front/back contract for fullstack projects.",
+  "version": "1.0.0",
+  "author": {
+    "name": "ErwanHeschung"
+  }
+}

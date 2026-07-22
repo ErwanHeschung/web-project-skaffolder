@@ -1,0 +1,12 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Node (in case examples get added later)
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
